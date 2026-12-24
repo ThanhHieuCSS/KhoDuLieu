@@ -1,0 +1,15 @@
+Idempotency check — FR-07 (compute_metrics.py)
+================================================
+Ngày: 16/11/2026
+Người: Lê Thanh Hiếu (DH52300548)
+
+Lần 1:
+  52 dòng → D:\hocki1nam4\SRS\BaiLam\harness\fct_chi_so.csv
+  Số dòng fct_chi_so.csv lần này: 52
+
+Lần 2:
+  52 dòng → D:\hocki1nam4\SRS\BaiLam\harness\fct_chi_so.csv
+  Số dòng fct_chi_so.csv lần này: 52
+
+Kết quả: PASS ✅ — hai lần chạy ra cùng số dòng (52), không thay đổi.
+Hỗ trợ FR-05 (pipeline idempotent).

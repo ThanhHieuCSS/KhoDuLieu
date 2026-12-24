@@ -1,0 +1,46 @@
+# connection_config.yml
+# =====================
+# File cấu hình kết nối dashboard → kho nhóm 18 (FR-09)
+#
+# ĐIỀN VÀO khi nhóm 18 công bố (cuối tuần 4):
+#   - host, port, dbname, user, password
+#   - table_fct_chi_so (tên bảng thực tế trong dbt)
+#
+# Hiện tại: harness cục bộ (fct_chi_so.csv)
+# Khi FR-09:  đổi mode → postgres (hoặc duckdb_remote), điền thông tin nhóm 18
+
+# ── Chế độ hiện tại ─────────────────────────────
+mode: duckdb_remote    # harness | postgres | duckdb_remote
+
+# ── Harness (đang dùng) ─────────────────────────
+harness:
+  fct_chi_so_csv: "BaiLam/harness/fct_chi_so.csv"
+
+# ── PostgreSQL — nhóm 18 (điền sau) ────────────
+postgres:
+  host:     "CHUA_CO"           # ← hỏi Hùng/Quỳnh Anh
+  port:     5432
+  dbname:   "CHUA_CO"           # ← tên database nhóm 18 tạo
+  user:     "nhom20_readonly"   # ← tài khoản SELECT-only (xem create_select_user.sql)
+  password: "CHUA_CO"           # ← mật khẩu nhóm 18 cấp
+  schema:   "core"              # ← schema chứa fct_chi_so
+  table_fct_chi_so: "fct_chi_so"  # ← tên bảng thực tế sau dbt build
+
+# ── DuckDB remote / file (nhóm 18 đang dùng) ──
+duckdb_remote:
+  db_path:  "H:/hocki1nam4/SRS/Nhom20_N3/kho_mau/kho_mau.duckdb"
+  table_fct_chi_so: "marts.fct_chi_so"
+
+# ── Mapping cột (khớp schema nhóm 18) ───────────
+column_map:
+  ma_chi_so:          "ma_chi_so"
+  nam_hoc_hoac_khoa:  "nam_hoc"
+  chieu:              "chieu"
+  gia_tri:            "gia_tri"
+
+# ── Thông tin cần hỏi nhóm 18 (checklist) ───────
+# [ ] host + port DB
+# [ ] dbname
+# [ ] tài khoản SELECT-only (hoặc nhờ Hùng chạy create_select_user.sql)
+# [ ] tên schema chứa fct_chi_so
+# [ ] tên cột thực tế trong fct_chi_so (để điền column_map)
