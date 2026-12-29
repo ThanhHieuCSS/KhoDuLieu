@@ -34,7 +34,7 @@ duckdb_remote:
 # ── Mapping cột (khớp schema nhóm 18) ───────────
 column_map:
   ma_chi_so:          "ma_chi_so"
-  nam_hoc_hoac_khoa:  "nam_hoc"
+  nam_hoc_hoac_khoa:  "ky"
   chieu:              "chieu"
   gia_tri:            "gia_tri"
 
